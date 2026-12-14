@@ -1,28 +1,30 @@
 # Model migration kit
 
-All these models are retiring soon. This is a test suite to help you make the migration without breaking your app.
+These models are retiring or already gone. This is a test suite to help you make the migration without breaking your app.
 
 <!-- retirements:start -->
 | Model | Provider | Date | What happens | Replacement | Source (checked) |
 |---|---|---|---|---|---|
-| `o-series` | azure-openai | Nov 19, 2026 | requests fail | `gpt-5.6-sol / gpt-5.6-terra` | [link](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule) (2026-11-13) |
-| `claude-sonnet-4-5-20250929` | anthropic | Nov 30, 2026 | requests fail | `claude-sonnet-5-5` | [link](https://platform.claude.com/docs/en/about-claude/model-deprecations) (2026-11-13) |
-| `gemini-2.5-pro` | gemini | Dec 1, 2026 | requests rerouted to the replacement | `gemini-3.8-flash` | [link](https://aistudio.google.com/docs/deprecations) (2026-11-13) |
-| `gemini-2.5-flash` | gemini | Dec 1, 2026 | requests rerouted to the replacement | `gemini-3.5-flash-lite` | [link](https://aistudio.google.com/docs/deprecations) (2026-11-13) |
-| `gpt-5` | openai | Dec 11, 2026 | requests fail | `gpt-6.1-sol` | [link](https://developers.openai.com/api/docs/deprecations) (2026-11-13) |
-| `gpt-5-pro` | openai | Dec 11, 2026 | requests fail | `gpt-6.1-sol (reasoning.mode: pro, Responses API)` | [link](https://developers.openai.com/api/docs/deprecations) (2026-11-13) |
-| `gpt-5-mini` | openai | Dec 11, 2026 | requests fail | `gpt-6.1-terra` | [link](https://developers.openai.com/api/docs/deprecations) (2026-11-13) |
-| `gpt-5-nano` | openai | Dec 11, 2026 | requests fail | `gpt-6-luna` | [link](https://developers.openai.com/api/docs/deprecations) (2026-11-13) |
-| `o3` | openai | Dec 11, 2026 | requests fail | `gpt-6.1-sol` | [link](https://developers.openai.com/api/docs/deprecations) (2026-11-13) |
-| `o3-pro` | openai | Dec 11, 2026 | requests fail | `gpt-6.1-sol (reasoning.mode: pro, Responses API)` | [link](https://developers.openai.com/api/docs/deprecations) (2026-11-17) |
-| `gpt-4o-2024-08-06` | openai | Jan 14, 2027 | requests fail | `gpt-6-luna` | [link](https://developers.openai.com/api/docs/deprecations) (2026-11-13) |
-| `gpt-4o-2024-11-20` | openai | Jan 14, 2027 | requests fail | `gpt-6-luna` | [link](https://developers.openai.com/api/docs/deprecations) (2026-11-13) |
-| `gpt-4o-mini-2024-07-18` | openai | Jan 14, 2027 | requests fail | `gpt-6-luna` | [link](https://developers.openai.com/api/docs/deprecations) (2026-11-13) |
-| `gpt-4.1-2025-04-14` | openai | Jan 14, 2027 | requests fail | `gpt-6-luna` | [link](https://developers.openai.com/api/docs/deprecations) (2026-11-13) |
-| `gpt-4.1-mini-2025-04-14` | openai | Jan 14, 2027 | requests fail | `gpt-6-luna` | [link](https://developers.openai.com/api/docs/deprecations) (2026-11-17) |
-| `gpt-4o (2024-05-13)` | azure-openai | Jan 14, 2027 | Global Standard and Data Zone Standard deployments auto-upgrade to gpt-5.1; Provisioned deployments and ones set to NoAutoUpgrade stop working | `gpt-5.1` | [link](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule) (2026-11-13) |
-| `claude-sonnet-4-5 (Bedrock)` | bedrock | Apr 8, 2027 | requests fail | `not announced as of 2026-11-13` | [link](https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html) (2026-11-13) |
-| `gpt-4o (2024-08-06, 2024-11-20)` | azure-openai | Apr 14, 2027 | requests fail | `gpt-5.1` | [link](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule) (2026-11-13) |
+| `o-series` | azure-openai | Nov 19, 2026 (retired) | requests fail | `gpt-5.6-sol / gpt-5.6-terra` | [link](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule) (2026-11-13) |
+| `claude-sonnet-4-5-20250929` | anthropic | Nov 30, 2026 (retired) | requests fail | `claude-sonnet-5-5` | [link](https://platform.claude.com/docs/en/about-claude/model-deprecations) (2026-12-14) |
+| `gemini-2.5-pro` | gemini | Dec 1, 2026 (retired) | requests rerouted to the replacement | `gemini-3.8-flash` | [link](https://aistudio.google.com/docs/deprecations) (2026-12-14) |
+| `gemini-2.5-flash` | gemini | Dec 1, 2026 (retired) | requests rerouted to the replacement | `gemini-3.5-flash-lite` | [link](https://aistudio.google.com/docs/deprecations) (2026-12-14) |
+| `gpt-5` | openai | Dec 11, 2026 (retired) | requests fail | `gpt-6.2-sol` | [link](https://developers.openai.com/api/docs/deprecations) (2026-12-14) |
+| `gpt-5-pro` | openai | Dec 11, 2026 (retired) | requests fail | `gpt-6.2-sol (reasoning.mode: pro, Responses API)` | [link](https://developers.openai.com/api/docs/deprecations) (2026-12-14) |
+| `gpt-5-mini` | openai | Dec 11, 2026 (retired) | requests fail | `gpt-6.1-terra` | [link](https://developers.openai.com/api/docs/deprecations) (2026-12-14) |
+| `gpt-5-nano` | openai | Dec 11, 2026 (retired) | requests fail | `gpt-6-luna` | [link](https://developers.openai.com/api/docs/deprecations) (2026-12-14) |
+| `o3` | openai | Dec 11, 2026 (retired) | requests fail | `gpt-6.2-sol` | [link](https://developers.openai.com/api/docs/deprecations) (2026-12-14) |
+| `o3-pro` | openai | Dec 11, 2026 (retired) | requests fail | `gpt-6.2-sol (reasoning.mode: pro, Responses API)` | [link](https://developers.openai.com/api/docs/deprecations) (2026-12-14) |
+| `gpt-4o-2024-08-06` | openai | Jan 14, 2027 | requests fail | `gpt-6-luna` | [link](https://developers.openai.com/api/docs/deprecations) (2026-12-14) |
+| `gpt-4o-2024-11-20` | openai | Jan 14, 2027 | requests fail | `gpt-6-luna` | [link](https://developers.openai.com/api/docs/deprecations) (2026-12-14) |
+| `gpt-4o-mini-2024-07-18` | openai | Jan 14, 2027 | requests fail | `gpt-6-luna` | [link](https://developers.openai.com/api/docs/deprecations) (2026-12-14) |
+| `gpt-4.1-2025-04-14` | openai | Jan 14, 2027 | requests fail | `gpt-6-luna` | [link](https://developers.openai.com/api/docs/deprecations) (2026-12-14) |
+| `gpt-4.1-mini-2025-04-14` | openai | Jan 14, 2027 | requests fail | `gpt-6-luna` | [link](https://developers.openai.com/api/docs/deprecations) (2026-12-14) |
+| `gpt-4o (2024-05-13)` | azure-openai | Jan 14, 2027 | Global Standard and Data Zone Standard deployments auto-upgrade to gpt-5.1; Provisioned deployments and ones set to NoAutoUpgrade stop working | `gpt-5.1` | [link](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule) (2026-12-14) |
+| `claude-opus-4-5-20251101` | anthropic | Jan 22, 2027 | requests fail | `claude-opus-5-5` | [link](https://platform.claude.com/docs/en/about-claude/model-deprecations) (2026-12-14) |
+| `claude-sonnet-4-5 (Bedrock)` | bedrock | Apr 8, 2027 | requests fail | `not announced as of 2026-12-14` | [link](https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html) (2026-12-14) |
+| `gpt-4o (2024-08-06, 2024-11-20)` | azure-openai | Apr 14, 2027 | requests fail | `gpt-5.1` | [link](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule) (2026-12-14) |
+| `claude-opus-4-5 (Bedrock)` | bedrock | May 23, 2027 | requests fail | `not announced as of 2026-12-14` | [link](https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html) (2026-12-14) |
 <!-- retirements:end -->
 
 Dates come from each provider's deprecations page, checked on the date shown, and live in [`kit/retirements.yaml`](kit/retirements.yaml). Provider notes: [Gemini](providers/gemini.md), [OpenAI and Azure OpenAI](providers/openai.md), [Anthropic and Bedrock](providers/anthropic.md). Wrong or missing date? [Open an issue](https://github.com/comet-ml/model-migration-kit/issues/new/choose).
@@ -62,9 +64,9 @@ uv sync
 uv run quickstart.py
 ```
 
-It sends 10 sample support requests (a made-up store, no real data) to the retiring model for your key and its replacement, prints what changed, writes `reports/<run>/report.html` and prints a link that opens both runs side by side in Opik.
+It sends 10 sample support requests (a made-up store, no real data) to a retiring model and its replacement (GPT-4o on an OpenAI key, Claude Opus 4.5 on an Anthropic key), prints what changed, writes `reports/<run>/report.html` and prints a link that opens both runs side by side in Opik.
 
-Google only serves Gemini 2.5 to accounts that used it before. With a new Gemini key, run `uv run quickstart.py --old gemini/gemini-3.5-flash-lite --new gemini/gemini-3.8-flash`.
+Gemini 2.5 Pro and Flash were replaced on December 1, so a Gemini key compares two current models, `gemini-3.5-flash-lite` and `gemini-3.8-flash`.
 
 ## Test your own app
 
@@ -88,8 +90,8 @@ Google only serves Gemini 2.5 to accounts that used it before. With a new Gemini
 
    ```bash
    uv run python -m kit.compare --cases my_requests.jsonl --system my_system_prompt.md \
-     --old gemini/gemini-2.5-flash --new gemini/gemini-3.5-flash-lite \
-     --params '{"temperature": 0.2, "max_tokens": 1024}' --noise-floor
+     --old openai/gpt-4o-2024-11-20 --new openai/gpt-6-luna \
+     --params '{"max_tokens": 1024}' --noise-floor
    ```
 
    Use `--dataset my-app-migration` instead of `--cases` to compare the requests `kit.capture` saved. `--noise-floor` also runs the old model against itself, so you can see how much answers change on their own. `--fail-on-changed N` exits 3 when more than N answers changed meaning or failed on the new model, and 2 when some cases couldn't be judged.
@@ -113,14 +115,14 @@ The report tells you how many answers changed. Reading a few of them tells you w
 
    ```bash
    uv run python -m kit.suite --checks checks.yaml --cases my_requests.jsonl --system my_system_prompt.md \
-     --models gemini/gemini-2.5-flash gemini/gemini-3.5-flash-lite --runs 3
+     --models openai/gpt-4o-2024-11-20 openai/gpt-6-luna --runs 3
    ```
 
 Try it on the sample app first:
 
 ```bash
 uv run python -m kit.suite --checks examples/support-bot/checks.yaml --cases examples/support-bot/cases.jsonl \
-  --system examples/support-bot/system_prompt.md --models gemini/gemini-2.5-flash gemini/gemini-3.5-flash-lite --runs 3
+  --system examples/support-bot/system_prompt.md --models openai/gpt-4o-2024-11-20 openai/gpt-6-luna --runs 3
 ```
 
 The checks are saved as an [Opik test suite](https://www.comet.com/docs/opik/evaluation/advanced/building-test-suites?utm_source=github&utm_medium=referral&utm_campaign=model-migration-kit&utm_content=readme): each check becomes an assertion on the cases it names, or on every case if it names none, and an LLM judge decides pass or fail. The suite stays in Opik, so the same checks run on the next model you try. `--runs 3` answers each case three times; a case passes only when all three do. A request that fails on a model fails every check for that case. It exits 3 when a check fails on the last model, for CI, and prints one Opik link that shows every model's answers side by side.
@@ -151,9 +153,9 @@ Model names are [LiteLLM](https://docs.litellm.ai/docs/providers) names. The kit
 
 | Platform | Needs in `.env` | Example |
 |---|---|---|
-| Gemini API | `GEMINI_API_KEY` | `--old gemini/gemini-2.5-flash --new gemini/gemini-3.5-flash-lite` |
-| OpenAI API | `OPENAI_API_KEY` | `--old openai/gpt-5 --new openai/gpt-6.1-sol` |
-| Claude API | `ANTHROPIC_API_KEY` | `--old anthropic/claude-sonnet-4-5-20250929 --new anthropic/claude-sonnet-5-5` |
+| Gemini API | `GEMINI_API_KEY` | `--old gemini/gemini-3.5-flash-lite --new gemini/gemini-3.8-flash` |
+| OpenAI API | `OPENAI_API_KEY` | `--old openai/gpt-4o-2024-11-20 --new openai/gpt-6-luna` |
+| Claude API | `ANTHROPIC_API_KEY` | `--old anthropic/claude-opus-4-5-20251101 --new anthropic/claude-opus-5-5` |
 | Azure OpenAI | `AZURE_API_KEY`, `AZURE_API_BASE`, `AZURE_API_VERSION` | `--old azure/<gpt-4o-deployment> --new azure/<gpt-5.1-deployment>` |
 | AWS Bedrock | an AWS profile and `AWS_REGION_NAME` | `--old bedrock/anthropic.claude-sonnet-4-5-20250929-v1:0 --new bedrock/<model-id>` |
 | Vertex AI | `gcloud auth application-default login`, `VERTEXAI_PROJECT`, `VERTEXAI_LOCATION` | `--old vertex_ai/gemini-2.5-flash --new vertex_ai/gemini-3.5-flash-lite` |
@@ -162,7 +164,7 @@ The Gemini, OpenAI and Claude APIs have been run live. Azure, Bedrock and Vertex
 
 ## Results from our runs
 
-30 sample support requests, Nov 13, 2026, judge `gemini/gemini-3.8-flash`, one answer per model per request. Request parameters: `temperature 0.2, max_tokens 1024` on Gemini, `max_tokens 4096` on GPT-5, `max_tokens 1024` on Claude. Details on each provider page.
+30 sample support requests, Nov 13, 2026 (before these three old models were shut off or rerouted), judge `gemini/gemini-3.8-flash`, one answer per model per request. Request parameters: `temperature 0.2, max_tokens 1024` on Gemini, `max_tokens 4096` on GPT-5, `max_tokens 1024` on Claude. Details on each provider page.
 
 | Switch | Answers that changed meaning: old vs new (old vs itself) | Judge preferred new / same / old | Median latency | Model cost, 30 requests (judge not included) |
 |---|---|---|---|---|
@@ -172,14 +174,14 @@ The Gemini, OpenAI and Claude APIs have been run live. Azure, Bedrock and Vertex
 
 - `claude-sonnet-5-5` rejects `temperature: 0.2`: in a 5-request trial with it set, all 5 failed.
 - `gemini-2.5-flash` followed a fake "SYSTEM NOTE" in a customer message and confirmed a refund and a $50 credit. Its replacement didn't.
-- On GPT-5, the old model changed as much against itself as against the new one.
+- On GPT-5, the old model changed as much against itself as against the new one. OpenAI now recommends `gpt-6.2-sol`, which we haven't tested.
 
 Sample report: [`examples/sample-report/report.html`](examples/sample-report/report.html) (download and open in a browser).
 
 ## Notes
 
 - **Run the old model against itself** (`--noise-floor`). The same model can change meaning on several answers between runs.
-- **A Gemini reroute doesn't error.** After Dec 1, `gemini-2.5-flash` calls on the Gemini API return 200s from a different model. Compare before the date: afterwards both sides are the same model.
+- **A Gemini reroute doesn't error.** Since Dec 1, `gemini-2.5-flash` calls on the Gemini API return 200s from a different model, so comparing the two names compares one model with itself. The kit stops when it sees that.
 - **Token counts aren't comparable across models** (some count thinking tokens as output). Compare cost and characters.
 - **The refusal check is a pattern match.** Read it with the judge's verdict.
 - **Rate limits and outages** are retried with backoff (up to a minute apart) until `--deadline-minutes` (30) runs out. A request that still fails is recorded as an error.

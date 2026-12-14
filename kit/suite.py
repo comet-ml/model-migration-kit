@@ -2,7 +2,7 @@
 
     uv run python -m kit.suite --checks examples/support-bot/checks.yaml \\
         --cases examples/support-bot/cases.jsonl --system examples/support-bot/system_prompt.md \\
-        --models gemini/gemini-2.5-flash gemini/gemini-3.5-flash-lite
+        --models openai/gpt-4o-2024-11-20 openai/gpt-6-luna
 
 The compare report shows what changed. Reading a few of those answers in Opik
 usually turns up a pattern worth keeping an eye on, like a refund reply that

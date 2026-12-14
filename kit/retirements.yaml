@@ -14,7 +14,7 @@
   replacement: claude-sonnet-5-5
   kind: shutoff
   source: https://platform.claude.com/docs/en/about-claude/model-deprecations
-  checked_on: 2026-11-13
+  checked_on: 2026-12-14
 
 - model: o-series
   provider: azure-openai
@@ -32,7 +32,7 @@
   replacement: gemini-3.8-flash
   kind: reroute
   source: https://aistudio.google.com/docs/deprecations
-  checked_on: 2026-11-13
+  checked_on: 2026-12-14
 
 - model: gemini-2.5-flash
   provider: gemini
@@ -41,25 +41,25 @@
   replacement: gemini-3.5-flash-lite
   kind: reroute
   source: https://aistudio.google.com/docs/deprecations
-  checked_on: 2026-11-13
+  checked_on: 2026-12-14
 
 - model: gpt-5
   provider: openai
   litellm: openai/gpt-5
   retires: 2026-12-11
-  replacement: gpt-6.1-sol
+  replacement: gpt-6.2-sol
   kind: shutoff
   source: https://developers.openai.com/api/docs/deprecations
-  checked_on: 2026-11-13
+  checked_on: 2026-12-14
 
 - model: gpt-5-pro
   provider: openai
   litellm: openai/gpt-5-pro
   retires: 2026-12-11
-  replacement: "gpt-6.1-sol (reasoning.mode: pro, Responses API)"
+  replacement: "gpt-6.2-sol (reasoning.mode: pro, Responses API)"
   kind: shutoff
   source: https://developers.openai.com/api/docs/deprecations
-  checked_on: 2026-11-13
+  checked_on: 2026-12-14
 
 - model: gpt-5-mini
   provider: openai
@@ -68,7 +68,7 @@
   replacement: gpt-6.1-terra
   kind: shutoff
   source: https://developers.openai.com/api/docs/deprecations
-  checked_on: 2026-11-13
+  checked_on: 2026-12-14
 
 - model: gpt-5-nano
   provider: openai
@@ -77,25 +77,25 @@
   replacement: gpt-6-luna
   kind: shutoff
   source: https://developers.openai.com/api/docs/deprecations
-  checked_on: 2026-11-13
+  checked_on: 2026-12-14
 
 - model: o3
   provider: openai
   litellm: openai/o3
   retires: 2026-12-11
-  replacement: gpt-6.1-sol
+  replacement: gpt-6.2-sol
   kind: shutoff
   source: https://developers.openai.com/api/docs/deprecations
-  checked_on: 2026-11-13
+  checked_on: 2026-12-14
 
 - model: o3-pro
   provider: openai
   litellm: openai/o3-pro
   retires: 2026-12-11
-  replacement: "gpt-6.1-sol (reasoning.mode: pro, Responses API)"
+  replacement: "gpt-6.2-sol (reasoning.mode: pro, Responses API)"
   kind: shutoff
   source: https://developers.openai.com/api/docs/deprecations
-  checked_on: 2026-11-17
+  checked_on: 2026-12-14
 
 - model: gpt-4o-2024-08-06
   provider: openai
@@ -104,7 +104,7 @@
   replacement: gpt-6-luna
   kind: shutoff
   source: https://developers.openai.com/api/docs/deprecations
-  checked_on: 2026-11-13
+  checked_on: 2026-12-14
 
 - model: gpt-4o-2024-11-20
   provider: openai
@@ -113,7 +113,7 @@
   replacement: gpt-6-luna
   kind: shutoff
   source: https://developers.openai.com/api/docs/deprecations
-  checked_on: 2026-11-13
+  checked_on: 2026-12-14
 
 - model: gpt-4o-mini-2024-07-18
   provider: openai
@@ -122,7 +122,7 @@
   replacement: gpt-6-luna
   kind: shutoff
   source: https://developers.openai.com/api/docs/deprecations
-  checked_on: 2026-11-13
+  checked_on: 2026-12-14
 
 - model: gpt-4.1-2025-04-14
   provider: openai
@@ -131,7 +131,7 @@
   replacement: gpt-6-luna
   kind: shutoff
   source: https://developers.openai.com/api/docs/deprecations
-  checked_on: 2026-11-13
+  checked_on: 2026-12-14
 
 - model: gpt-4.1-mini-2025-04-14
   provider: openai
@@ -140,7 +140,7 @@
   replacement: gpt-6-luna
   kind: shutoff
   source: https://developers.openai.com/api/docs/deprecations
-  checked_on: 2026-11-17
+  checked_on: 2026-12-14
 
 - model: gpt-4o (2024-05-13)
   provider: azure-openai
@@ -150,7 +150,7 @@
   kind: depends
   note: Global Standard and Data Zone Standard deployments auto-upgrade to gpt-5.1; Provisioned deployments and ones set to NoAutoUpgrade stop working
   source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
-  checked_on: 2026-11-13
+  checked_on: 2026-12-14
 
 - model: gpt-4o (2024-08-06, 2024-11-20)
   provider: azure-openai
@@ -159,13 +159,31 @@
   replacement: gpt-5.1
   kind: shutoff
   source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
-  checked_on: 2026-11-13
+  checked_on: 2026-12-14
 
 - model: claude-sonnet-4-5 (Bedrock)
   provider: bedrock
   litellm: bedrock/<your-sonnet-4-5-model-id>
   retires: 2027-04-08
-  replacement: not announced as of 2026-11-13
+  replacement: not announced as of 2026-12-14
   kind: shutoff
   source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html
-  checked_on: 2026-11-13
+  checked_on: 2026-12-14
+
+- model: claude-opus-4-5-20251101
+  provider: anthropic
+  litellm: anthropic/claude-opus-4-5-20251101
+  retires: 2027-01-22
+  replacement: claude-opus-5-5
+  kind: shutoff
+  source: https://platform.claude.com/docs/en/about-claude/model-deprecations
+  checked_on: 2026-12-14
+
+- model: claude-opus-4-5 (Bedrock)
+  provider: bedrock
+  litellm: bedrock/<your-opus-4-5-model-id>
+  retires: 2027-05-23
+  replacement: not announced as of 2026-12-14
+  kind: shutoff
+  source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html
+  checked_on: 2026-12-14

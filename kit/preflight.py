@@ -14,8 +14,8 @@ from opik.config import OpikConfig
 from kit import config
 
 GEMINI_25_NOTE = (
-    "Google limits Gemini 2.5 to accounts that used it before (https://aistudio.google.com/docs/deprecations). "
-    "With a new key, try a pair you can reach, e.g. --old gemini/gemini-3.5-flash-lite --new gemini/gemini-3.8-flash, "
+    "Gemini 2.5 Pro and Flash were replaced on Dec 1, 2026 (https://aistudio.google.com/docs/deprecations). "
+    "Try a pair you can reach, e.g. --old gemini/gemini-3.5-flash-lite --new gemini/gemini-3.8-flash, "
     "or an OpenAI or Anthropic key."
 )
 
@@ -70,10 +70,23 @@ def explain(model: str, role: str, error: Exception) -> str:
         return f"{role} model {model}: this key has no access to it. {GEMINI_25_NOTE}"
     if isinstance(error, litellm.PermissionDeniedError):
         return f"{role} model {model}: this key has no access to it.{hint}"
+    if isinstance(error, litellm.NotFoundError) and ("retired" in text or "has been deprecated" in text):
+        return f"{role} model {model}: the provider has retired it, so it can't be compared.{hint}"
     if isinstance(error, litellm.NotFoundError) or "LLM Provider NOT provided" in text:
-        return (f"{role} model {model}: unknown model name. Use a LiteLLM name such as openai/gpt-5 "
+        return (f"{role} model {model}: unknown model name. Use a LiteLLM name such as openai/gpt-6-luna "
                 f"(https://docs.litellm.ai/docs/providers).{hint}")
     return f"{role} model {model}: {type(error).__name__}: {text[:200]}{hint}"
+
+
+def rerouted(answered_by: dict[str, str]) -> list[str]:
+    """Models whose requests were answered by another model in the same run (a provider reroute).
+
+    Comparing them would compare a model with itself, and nothing errors to tell you.
+    """
+    names = {model.split("/")[-1]: model for model in answered_by}
+    return [f"{model} is now answered by {names[actual]}, so this would compare one model with itself."
+            for model, actual in answered_by.items()
+            if actual in names and names[actual] != model]
 
 
 def models_ready(*models: str, judge: str | None = None) -> None:
@@ -85,16 +98,19 @@ def models_ready(*models: str, judge: str | None = None) -> None:
         judge_hint = (" (the judge is the model that reads both answers; pass --judge <model> "
                       "to use one from a provider you have a key for)") if judge and any(judge in m for m in missing) else ""
         sys.exit(f"Missing {', '.join(missing)}{judge_hint}. Copy .env.example to .env and fill it in.")
-    problems, seen = [], set()
+    problems, seen, answered_by = [], set(), {}
     for role, model in roles.items():
         if model in seen:
             continue
         seen.add(model)
         try:
             # Plain LiteLLM, not the traced call: nothing is logged to Opik yet.
-            litellm.completion(model=model, messages=[{"role": "user", "content": "Reply with the word OK."}],
-                               timeout=60, num_retries=1)
+            reply = litellm.completion(model=model, messages=[{"role": "user", "content": "Reply with the word OK."}],
+                                       timeout=60, num_retries=1)
+            if role != "judge":
+                answered_by[model] = str(getattr(reply, "model", "") or "").split("/")[-1]
         except Exception as error:  # noqa: BLE001 (each failure becomes a readable line)
             problems.append(explain(model, role, error))
+    problems += rerouted(answered_by)
     if problems:
         sys.exit("Stopped before running any cases:\n  " + "\n  ".join(problems))

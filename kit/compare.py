@@ -3,7 +3,7 @@ write a one-page report of what changed.
 
     uv run python -m kit.compare \\
         --cases examples/support-bot/cases.jsonl --system examples/support-bot/system_prompt.md \\
-        --old gemini/gemini-2.5-flash --new gemini/gemini-3.5-flash-lite
+        --old openai/gpt-4o-2024-11-20 --new openai/gpt-6-luna
 
 Model names are LiteLLM names, so any provider works the same way
 (openai/gpt-5, anthropic/claude-sonnet-4-5-20250929, azure/<deployment>,
