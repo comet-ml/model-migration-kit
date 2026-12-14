@@ -1,12 +1,12 @@
-# Gemini API: gemini-2.5-flash and gemini-2.5-pro, Dec 1, 2026
+# Gemini API: gemini-2.5-flash and gemini-2.5-pro, replaced Dec 1, 2026
 
-**What happens:** a reroute, not a shutoff. From Dec 1, 2026, Gemini API requests to `gemini-2.5-flash` are answered by `gemini-3.5-flash-lite`, and requests to `gemini-2.5-pro` by `gemini-3.8-flash`, billed at the new model's rates. Your code keeps working; the answers change. `gemini-2.5-flash-lite` is not affected. Source: [Gemini API deprecations](https://aistudio.google.com/docs/deprecations) (checked 2026-11-13). The reroute is on the Gemini API; Vertex AI runs on its own schedule, and its pages don't announce this reroute as of 2026-11-13. Google also limits Gemini 2.5 to accounts that used it before, so a new key may not reach the old model at all.
+**What happens:** a reroute, not a shutoff. Since Dec 1, 2026, Gemini API requests to `gemini-2.5-flash` are answered by `gemini-3.5-flash-lite`, and requests to `gemini-2.5-pro` by `gemini-3.8-flash`, billed at the new model's rates. Your code keeps working; the answers change. `gemini-2.5-flash-lite` is not affected. Source: [Gemini API deprecations](https://aistudio.google.com/docs/deprecations) (checked 2026-12-14). The reroute is on the Gemini API; Vertex AI runs on its own schedule, and its pages don't announce this reroute as of 2026-11-13. Some keys get a 404 for `gemini-2.5-pro` instead of the reroute (ours did on 2026-12-14).
 
 <!-- retirements:start -->
 | Model | Provider | Date | What happens | Replacement | Source (checked) |
 |---|---|---|---|---|---|
-| `gemini-2.5-pro` | gemini | Dec 1, 2026 | requests rerouted to the replacement | `gemini-3.8-flash` | [link](https://aistudio.google.com/docs/deprecations) (2026-11-13) |
-| `gemini-2.5-flash` | gemini | Dec 1, 2026 | requests rerouted to the replacement | `gemini-3.5-flash-lite` | [link](https://aistudio.google.com/docs/deprecations) (2026-11-13) |
+| `gemini-2.5-pro` | gemini | Dec 1, 2026 (retired) | requests rerouted to the replacement | `gemini-3.8-flash` | [link](https://aistudio.google.com/docs/deprecations) (2026-12-14) |
+| `gemini-2.5-flash` | gemini | Dec 1, 2026 (retired) | requests rerouted to the replacement | `gemini-3.5-flash-lite` | [link](https://aistudio.google.com/docs/deprecations) (2026-12-14) |
 <!-- retirements:end -->
 
 **What the replacement changes that matters** (for `gemini-3.8-flash`, from [What's new in Gemini 3.8](https://aistudio.google.com/docs/whats-new-gemini-3.8)):
@@ -39,15 +39,11 @@ uv run python -m kit.params --model gemini/gemini-3.8-flash --params '{"temperat
 - 12 of 30 answers got more than 50% longer, all five math answers among them. No amounts changed.
 - `gemini-2.5-flash` counts thinking tokens as output (157 per answer vs 55), so compare cost and characters, not output tokens.
 
-**Compare before the date:**
+**Compare two current models.** The 2.5 names now reach their replacements, so they can't be the old side of a comparison:
 
 ```bash
 uv run python -m kit.compare --cases your_requests.jsonl \
-  --old gemini/gemini-2.5-flash --new gemini/gemini-3.5-flash-lite \
-  --params '{"temperature": 0.2, "max_tokens": 1024}'
-
-uv run python -m kit.compare --cases your_requests.jsonl \
-  --old gemini/gemini-2.5-pro --new gemini/gemini-3.8-flash --judge gemini/gemini-3.5-flash
+  --old gemini/gemini-3.5-flash-lite --new gemini/gemini-3.8-flash --judge gemini/gemini-3.5-flash
 ```
 
 Pick a judge that is neither the old nor the new model (`--judge`).

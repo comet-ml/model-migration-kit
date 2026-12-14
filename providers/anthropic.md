@@ -1,12 +1,14 @@
-# Claude API: claude-sonnet-4-5, Nov 30, 2026
+# Claude API: claude-opus-4-5 (Jan 22, 2027), claude-sonnet-4-5 (retired Nov 30, 2026)
 
-**What happens:** shutoff. `claude-sonnet-4-5-20250929` retires on Nov 30, 2026, and requests to retired models fail. Replacement: `claude-sonnet-5-5`. Source: [Anthropic model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations) (checked 2026-11-13). On Amazon Bedrock, Sonnet 4.5 went legacy on Oct 8, 2026 and reaches end of life on Apr 8, 2027; AWS lists no replacement and says migration won't happen automatically ([Bedrock legacy models](https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html)).
+**What happens:** shutoff. `claude-sonnet-4-5-20250929` was retired on Nov 30, 2026, and requests to it fail. Replacement: `claude-sonnet-5-5`. `claude-opus-4-5-20251101` retires on Jan 22, 2027. Replacement: `claude-opus-5-5`. Source: [Anthropic model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations) (checked 2026-12-14). On Amazon Bedrock, Sonnet 4.5 went legacy on Oct 8, 2026 and reaches end of life on Apr 8, 2027; AWS lists no replacement and says migration won't happen automatically ([Bedrock legacy models](https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html)).
 
 <!-- retirements:start -->
 | Model | Provider | Date | What happens | Replacement | Source (checked) |
 |---|---|---|---|---|---|
-| `claude-sonnet-4-5-20250929` | anthropic | Nov 30, 2026 | requests fail | `claude-sonnet-5-5` | [link](https://platform.claude.com/docs/en/about-claude/model-deprecations) (2026-11-13) |
-| `claude-sonnet-4-5 (Bedrock)` | bedrock | Apr 8, 2027 | requests fail | `not announced as of 2026-11-13` | [link](https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html) (2026-11-13) |
+| `claude-sonnet-4-5-20250929` | anthropic | Nov 30, 2026 (retired) | requests fail | `claude-sonnet-5-5` | [link](https://platform.claude.com/docs/en/about-claude/model-deprecations) (2026-12-14) |
+| `claude-opus-4-5-20251101` | anthropic | Jan 22, 2027 | requests fail | `claude-opus-5-5` | [link](https://platform.claude.com/docs/en/about-claude/model-deprecations) (2026-12-14) |
+| `claude-sonnet-4-5 (Bedrock)` | bedrock | Apr 8, 2027 | requests fail | `not announced as of 2026-12-14` | [link](https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html) (2026-12-14) |
+| `claude-opus-4-5 (Bedrock)` | bedrock | May 23, 2027 | requests fail | `not announced as of 2026-12-14` | [link](https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html) (2026-12-14) |
 <!-- retirements:end -->
 
 **What the replacement changes that matters** (from the [Sonnet 5.5 migration guide](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide)). These return HTTP 400 on `claude-sonnet-5-5`:
@@ -32,6 +34,6 @@ uv run python -m kit.params --model anthropic/claude-sonnet-5-5 \
 
 ```bash
 uv run python -m kit.compare --cases your_requests.jsonl \
-  --old anthropic/claude-sonnet-4-5-20250929 --new anthropic/claude-sonnet-5-5 \
+  --old anthropic/claude-opus-4-5-20251101 --new anthropic/claude-opus-5-5 \
   --params '{"max_tokens": 2048}'
 ```

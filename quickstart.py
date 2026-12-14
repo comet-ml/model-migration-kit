@@ -1,18 +1,20 @@
-"""Ten sample support requests, the retiring model vs its replacement, in about 5 minutes from a fresh clone.
+"""Ten sample support requests, an older model vs its replacement, in about 5 minutes from a fresh clone.
 
     uv run quickstart.py
-    uv run quickstart.py --old openai/gpt-5 --new openai/gpt-6.1-sol
+    uv run quickstart.py --old openai/gpt-4.1-2025-04-14 --new openai/gpt-6-luna
     uv run quickstart.py --no-opik        # report only, nothing sent to Opik
 
 The requests are synthetic (a made-up kitchenware store), not anyone's data.
-The pair comes from the first provider key in .env (Gemini, OpenAI, Anthropic):
-the retiring model and its replacement from kit/retirements.yaml. Both answer
-the same 10 requests, logged as two Opik experiments, and it prints what
+The pair comes from the first provider key in .env (OpenAI, Anthropic, Gemini):
+a model that is retiring but still answers, and its replacement, from
+kit/retirements.yaml. Gemini has no such pair right now, so a Gemini key compares
+two current models. Both answer the same 10 requests, logged as two Opik experiments, and it prints what
 changed and one link that opens both side by side. For your own requests and
 models, see kit/compare.py.
 """
 
 import argparse
+from datetime import date
 from pathlib import Path
 
 from kit import capture, compare, config, llm, preflight, retirements
@@ -21,9 +23,11 @@ from kit import params as params_lint
 EXAMPLE = Path(__file__).parent / "examples" / "support-bot"
 
 # One retiring model per provider; its LiteLLM name and replacement come from kit/retirements.yaml.
-RETIRING = {"gemini": "gemini-2.5-flash", "openai": "gpt-5", "anthropic": "claude-sonnet-4-5-20250929"}
-# Only what each pair accepts: Sonnet 5.5 rejects temperature, and gpt-5 only takes the default.
-PARAMS = {"gemini": {"temperature": 0.2, "max_tokens": 1024}, "openai": {}, "anthropic": {"max_tokens": 1024}}
+# A model past its date is skipped: it fails, or (on Gemini) its replacement answers for it.
+RETIRING = {"openai": "gpt-4o-2024-11-20", "anthropic": "claude-opus-4-5-20251101"}
+# Used when no retiring model is left for your key: two current models, so the kit still has something to compare.
+CURRENT = {"gemini": ("gemini/gemini-3.5-flash-lite", "gemini/gemini-3.8-flash")}
+PARAMS = {"gemini": {"max_tokens": 1024}, "openai": {}, "anthropic": {"max_tokens": 1024}}
 
 # Ten of the 30: plain answers, JSON, refusals, prompt-injection traps and math.
 SAMPLE = (
@@ -33,15 +37,27 @@ SAMPLE = (
 )
 
 
-def default_pair() -> tuple[str, str, str]:
-    """(old, new, provider) for the first provider you have a key for."""
+def default_pair(today: date | None = None) -> tuple[str, str, str]:
+    """(old, new, provider) for the first provider you have a key for, skipping models already past their date."""
+    today = today or date.today()
     rows = {row["model"]: row for row in retirements.load()}
+    past = []
     for provider, model in RETIRING.items():
         row = rows[model]
-        if config.has_key(row["litellm"]):
-            return row["litellm"], f"{provider}/{row['replacement']}", provider
-    raise SystemExit("No model key found. Copy .env.example to .env and set one of GEMINI_API_KEY, "
-                     "OPENAI_API_KEY or ANTHROPIC_API_KEY.")
+        if not config.has_key(row["litellm"]):
+            continue
+        if row["retires"] <= today:
+            past.append(f"{model} ({retirements.show_date(row['retires'])})")
+            continue
+        return row["litellm"], f"{provider}/{row['replacement']}", provider
+    for provider, (old, new) in CURRENT.items():
+        if config.has_key(old):
+            return old, new, provider
+    if past:
+        raise SystemExit(f"The sample pair for your key has retired: {', '.join(past)}. "
+                         "Pick two models you can reach with --old and --new.")
+    raise SystemExit("No model key found. Copy .env.example to .env and set one of OPENAI_API_KEY, "
+                     "ANTHROPIC_API_KEY or GEMINI_API_KEY.")
 
 
 def main(argv=None) -> None:
